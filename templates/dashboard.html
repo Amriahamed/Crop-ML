@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="app-hero mb-4">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+      <div>
+        <h1 class="display-6 fw-bold mb-1">Crop Recommendation</h1>
+        <div class="text-body-secondary">
+          Enter your soil nutrients and environment values — get an instant crop suggestion.
+        </div>
+      </div>
+      <a class="btn btn-outline-dark" href="{{ url_for('history') }}">View history</a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4 p-md-5">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h5 fw-bold mb-0">Input parameters</h2>
+            <span class="badge text-bg-success-subtle text-success border border-success-subtle">Smart recommend</span>
+          </div>
+
+          <form method="post" action="{{ url_for('predict') }}" class="row g-3">
+            <div class="col-12 col-md-4">
+              <label class="form-label">Nitrogen (N)</label>
+              <input class="form-control" type="number" name="n" min="0" max="140" value="{{ (last_inputs and last_inputs.get('n')) or 0 }}" required />
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label">Phosphorus (P)</label>
+              <input class="form-control" type="number" name="p" min="0" max="145" value="{{ (last_inputs and last_inputs.get('p')) or 0 }}" required />
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label">Potassium (K)</label>
+              <input class="form-control" type="number" name="k" min="0" max="205" value="{{ (last_inputs and last_inputs.get('k')) or 0 }}" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Temperature (°C)</label>
+              <input class="form-control" type="number" name="temperature" min="0" max="50" step="0.1" value="{{ (last_inputs and last_inputs.get('temperature')) or 0 }}" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Humidity (%)</label>
+              <input class="form-control" type="number" name="humidity" min="0" max="100" step="0.1" value="{{ (last_inputs and last_inputs.get('humidity')) or 0 }}" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">pH Value</label>
+              <input class="form-control" type="number" name="ph" min="0" max="14" step="0.1" value="{{ (last_inputs and last_inputs.get('ph')) or 0 }}" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Rainfall (mm)</label>
+              <input class="form-control" type="number" name="rainfall" min="0" max="500" step="0.1" value="{{ (last_inputs and last_inputs.get('rainfall')) or 0 }}" required />
+            </div>
+
+            <div class="col-12">
+              <button class="btn btn-success w-100 btn-lg" type="submit">Predict Best Crop</button>
+            </div>
+
+            {% if prediction %}
+              <div class="col-12">
+                <div class="result-card p-3 p-md-4 mt-1">
+                  <div class="text-uppercase small text-body-secondary fw-semibold mb-1">Predicted crop</div>
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="h3 fw-bold mb-0">{{ prediction }}</div>
+                    <a class="btn btn-outline-dark" href="{{ url_for('history') }}">See in history</a>
+                  </div>
+                  <div class="small text-body-secondary mt-2">
+                    Tip: change values and predict again to compare.
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-lg border-0 h-100">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="h6 text-uppercase text-body-secondary fw-bold mb-3">How it works</h2>
+          <div class="feature-list d-grid gap-3">
+            <div class="feature-item">
+              <div class="feature-title">Instant recommendation</div>
+              <div class="feature-sub">Get a crop suggestion based on your soil and climate inputs.</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-title">Saved per user</div>
+              <div class="feature-sub">Each prediction is saved to your account history.</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-title">Fast & simple</div>
+              <div class="feature-sub">Adjust inputs and predict again to compare results.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

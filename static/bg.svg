@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9fff3"/>
+      <stop offset="0.55" stop-color="#f7fbff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="field1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fbf71" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="field2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22c55e" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#16a34a" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="softBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <radialGradient id="sun" cx="70%" cy="20%" r="40%">
+      <stop offset="0" stop-color="#fff7cc" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#d1fae5" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="1340" cy="260" r="420" fill="url(#sun)" filter="url(#softBlur)"/>
+
+  <path d="M0,710 C260,630 420,610 640,650 C880,695 1080,740 1340,710 C1600,680 1740,620 1920,590 L1920,1080 L0,1080 Z" fill="url(#field1)"/>
+  <path d="M0,820 C260,765 460,735 700,770 C980,810 1170,890 1460,850 C1700,817 1805,745 1920,705 L1920,1080 L0,1080 Z" fill="url(#field2)"/>
+
+  <g opacity="0.25">
+    <path d="M-40 880 C 280 740, 600 740, 920 880" fill="none" stroke="#0f172a" stroke-opacity="0.25" stroke-width="10"/>
+    <path d="M200 930 C 520 800, 840 800, 1160 930" fill="none" stroke="#0f172a" stroke-opacity="0.18" stroke-width="10"/>
+    <path d="M440 980 C 760 860, 1080 860, 1400 980" fill="none" stroke="#0f172a" stroke-opacity="0.12" stroke-width="10"/>
+  </g>
+</svg>

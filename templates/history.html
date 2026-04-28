@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h4 fw-bold mb-1">Prediction history</h1>
+      <div class="text-body-secondary small">Showing up to your last 50 predictions.</div>
+    </div>
+    <a class="btn btn-success btn-sm" href="{{ url_for('dashboard') }}">New prediction</a>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0 align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Created</th>
+            <th>N</th>
+            <th>P</th>
+            <th>K</th>
+            <th>Temp</th>
+            <th>Humidity</th>
+            <th>pH</th>
+            <th>Rainfall</th>
+            <th>Prediction</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td class="small text-body-secondary">{{ r["created_at"] }}</td>
+              <td>{{ r["n"] }}</td>
+              <td>{{ r["p"] }}</td>
+              <td>{{ r["k"] }}</td>
+              <td>{{ r["temperature"] }}</td>
+              <td>{{ r["humidity"] }}</td>
+              <td>{{ r["ph"] }}</td>
+              <td>{{ r["rainfall"] }}</td>
+              <td class="fw-semibold">{{ r["prediction"] }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="9" class="text-center py-4 text-body-secondary">
+                No predictions yet. Go to <a href="{{ url_for('dashboard') }}">Dashboard</a> to create one.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
+

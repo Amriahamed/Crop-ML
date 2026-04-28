@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row justify-content-center align-items-stretch g-4">
+    <div class="col-12 col-lg-10">
+      <div class="auth-shell shadow-lg">
+        <div class="auth-left p-4 p-md-5">
+          <div class="auth-badge mb-3">Welcome back</div>
+          <h1 class="display-6 fw-bold mb-2">Login</h1>
+          <p class="text-body-secondary mb-4">
+            Sign in to get crop recommendations and keep your prediction history.
+          </p>
+
+          <form method="post" action="{{ url_for('login') }}" class="d-grid gap-3">
+            <div>
+              <label class="form-label">Username</label>
+              <input class="form-control form-control-lg" name="username" autocomplete="username" placeholder="Enter username" required />
+            </div>
+            <div>
+              <label class="form-label">Password</label>
+              <input class="form-control form-control-lg" type="password" name="password" autocomplete="current-password" placeholder="Enter password" required />
+            </div>
+            <button class="btn btn-success btn-lg w-100" type="submit">Login</button>
+          </form>
+
+          <div class="mt-3 small">
+            Don’t have an account?
+            <a href="{{ url_for('register') }}" class="fw-semibold">Create one</a>
+          </div>
+        </div>
+
+        <div class="auth-right p-4 p-md-5 text-light">
+          <div class="auth-right-inner">
+            <div class="auth-kicker">Crop Recommendation System</div>
+            <div class="auth-headline fw-bold">Make better planting decisions.</div>
+            <div class="auth-sub">
+              Enter N, P, K, temperature, humidity, pH and rainfall — get a fast crop suggestion powered by your trained model.
+            </div>
+            <div class="auth-pills mt-4 d-flex flex-wrap gap-2">
+              <span class="pill">Login</span>
+              <span class="pill">Predict</span>
+              <span class="pill">History</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or "Crop Recommendation" }}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="app-bg" aria-hidden="true">
+      <div class="app-bg__image"></div>
+      <div class="app-bg__glow"></div>
+      <div class="app-bg__noise"></div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-dark-subtle">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="{{ url_for('dashboard') }}">Crop Recommendation</a>
+        <div class="d-flex align-items-center gap-2">
+          {% if session.get("user_id") %}
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('history') }}">History</a>
+            <span class="text-light small d-none d-sm-inline">Signed in as <span class="fw-semibold">{{ session.get("username") }}</span></span>
+            <form method="post" action="{{ url_for('logout') }}" class="m-0">
+              <button class="btn btn-success btn-sm" type="submit">Logout</button>
+            </form>
+          {% else %}
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('login') }}">Login</a>
+            <a class="btn btn-success btn-sm" href="{{ url_for('register') }}">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+          <div class="mb-3">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} mb-2" role="alert">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="container py-4 text-center text-body-secondary small">
+      ©2026 DWC All Rights Reserved. Developed by Amry
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var reduceMotion =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) return;
+
+        var raf = 0;
+        var targetX = 0.5;
+        var targetY = 0.35;
+        var curX = targetX;
+        var curY = targetY;
+
+        function onMove(e) {
+          var x = 0.5;
+          var y = 0.35;
+
+          if (e.touches && e.touches.length) {
+            x = e.touches[0].clientX / window.innerWidth;
+            y = e.touches[0].clientY / window.innerHeight;
+          } else if (typeof e.clientX === "number") {
+            x = e.clientX / window.innerWidth;
+            y = e.clientY / window.innerHeight;
+          }
+
+          targetX = Math.min(1, Math.max(0, x));
+          targetY = Math.min(1, Math.max(0, y));
+          if (!raf) raf = requestAnimationFrame(tick);
+        }
+
+        function tick() {
+          raf = 0;
+          curX += (targetX - curX) * 0.08;
+          curY += (targetY - curY) * 0.08;
+          root.style.setProperty("--mx", curX.toFixed(4));
+          root.style.setProperty("--my", curY.toFixed(4));
+          if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+            raf = requestAnimationFrame(tick);
+          }
+        }
+
+        document.addEventListener("mousemove", onMove, { passive: true });
+        document.addEventListener("touchmove", onMove, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
+

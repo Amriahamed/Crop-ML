@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4 p-md-5">
+          <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-3">
+            <div>
+              <div class="auth-badge mb-2">One-time setup</div>
+              <h1 class="h3 fw-bold mb-1">Tell us about you</h1>
+              <div class="text-body-secondary">
+                Add a few details to personalize your experience before predicting crops.
+              </div>
+            </div>
+            <div class="onboard-illustration d-none d-md-block"></div>
+          </div>
+
+          <form method="post" action="{{ url_for('onboarding') }}" class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Full name</label>
+              <input class="form-control form-control-lg" name="full_name" placeholder="Your name" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Phone (optional)</label>
+              <input class="form-control form-control-lg" name="phone" placeholder="Phone number" />
+            </div>
+            <div class="col-12 col-md-8">
+              <label class="form-label">Location</label>
+              <input class="form-control form-control-lg" name="location" placeholder="Village / City / District" required />
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label">Farm size (acres, optional)</label>
+              <input class="form-control form-control-lg" name="farm_size_acres" type="number" min="0" step="0.1" placeholder="e.g. 2.5" />
+            </div>
+            <div class="col-12 mt-2">
+              <button class="btn btn-success btn-lg w-100" type="submit">Save & Continue</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
